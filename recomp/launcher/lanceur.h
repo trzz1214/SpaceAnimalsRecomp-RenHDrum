@@ -59,7 +59,7 @@ constexpr float LARGEUR = 1000.f, HAUTEUR = 600.f;   // taille logique de la fen
 // les clics restent dans le repère logique de 1000 × 600 : c'est l'échelle d'affichage (g.dpi) qui est multipliée
 // (lanceur.cpp, dpi_fenetre). Réduit de lui-même sur un écran trop petit.
 constexpr float ECHELLE = 1.2f;
-constexpr const wchar_t* VERSION = L"1.3.1";            // si recomp/VERSION est absent
+constexpr const wchar_t* VERSION = L"1.3.1-renhdrum.1"; // si recomp/VERSION est absent
 constexpr const wchar_t* NOM = L"StarFox Remake [recompiled]";
 constexpr const wchar_t* DEPOT = L"SerenityG4K/SpaceAnimalsRecomp";   // releases GitHub (mises à jour)
 
@@ -255,7 +255,7 @@ struct App {
     bool jeu_obsolete = false;   // des étapes sont à refaire après une mise à jour : reconstruction proposée, jamais imposée
     std::wstring version;        // version installée (recomp/VERSION)
     // mises à jour (releases GitHub) : seulement pour un paquet installé (lanceur.exe à côté de recomp/)
-    bool paquet = false, maj_auto = true;
+    bool paquet = false, maj_auto = false;
     bool sources = false;        // dossier de développement (sources du launcher à côté) : jamais déplacé
     // déplacement de l'installation (page Réglages, deplacer.py) : dossier d'arrivée, sur un autre volume ou non
     std::wstring dep_vers;

@@ -240,7 +240,7 @@ const Texte TEXTES[] = {
     {"fond_sobre", L"Sobre", L"Plain"},
     {"reg_fond_aide", L"fournis avec le launcher", L"provided with the launcher"},
     {"reg_maj", L"Mises à jour", L"Updates"},
-    {"reg_maj_aide", L"releases GitHub du projet", L"the project's GitHub releases"},
+    {"reg_maj_aide", L"édition RenHDrum : via le site web RenHDrum", L"RenHDrum build: via the RenHDrum website"},
     {"reg_dossier", L"Emplacement du jeu", L"Game location"},
     {"reg_dossier_aide", L"tout le dossier d'installation", L"the whole install folder"},
     {"reg_dossier_sources", L"dossier de développement : fixe", L"development folder: fixed"},

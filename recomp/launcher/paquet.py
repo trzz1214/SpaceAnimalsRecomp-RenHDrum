@@ -308,11 +308,13 @@ def main():
               "deplacer.py", "mods.py", "crochets_mods.py", "mods_en_ligne.py"):
         copier(os.path.join(LANCEUR, f), os.path.join(r, "launcher", f))
     # extraits du fond du launcher : gameplay enregistré par SerenityG4K, distribué à sa demande (1.0.2)
-    extraits = sorted(f for f in os.listdir(os.path.join(LANCEUR, "extraits")) if f.startswith("extrait_") and f.endswith(".mp4"))
+    dossier_extraits = os.path.join(LANCEUR, "extraits")
+    extraits = (sorted(f for f in os.listdir(dossier_extraits) if f.startswith("extrait_") and f.endswith(".mp4"))
+                if os.path.isdir(dossier_extraits) else [])
     if not extraits:
-        sys.exit("aucun extrait dans recomp/launcher/extraits")
+        print("attention : aucun extrait dans recomp/launcher/extraits (ignoré)")
     for f in extraits:
-        copier(os.path.join(LANCEUR, "extraits", f), os.path.join(r, "launcher", "extraits", f))
+        copier(os.path.join(dossier_extraits, f), os.path.join(r, "launcher", "extraits", f))
     for f in ("nup.py", "nso.py"):
         copier(os.path.join(PROJET, "tools", f), os.path.join(out, "tools", f))
     # avis et textes des licences des outils fournis : à la racine, dans les deux archives

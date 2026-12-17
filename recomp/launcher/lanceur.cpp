@@ -296,7 +296,7 @@ void config_lire() {
     g.volume = std::clamp(_wtoi(ini_lire(L"volume", L"100").c_str()), 0, 100);
     g.fond_video = ini_lire(L"fond", L"extraits") != L"sobre";
     g.fils = std::clamp(_wtoi(ini_lire(L"fils", L"0").c_str()), 0, g.fils_max);
-    g.maj_auto = ini_lire(L"maj_auto", L"1") != L"0";
+    g.maj_auto = ini_lire(L"maj_auto", L"0") != L"0";
 }
 
 void config_ecrire() {

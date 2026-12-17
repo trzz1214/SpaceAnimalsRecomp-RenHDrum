@@ -190,8 +190,16 @@ def outils_manquants(racine, nouvelle):
 
 
 # ---------------------------------------------------------------------------------------------- commandes
+def est_renhdrum(racine):
+    return ("renhdrum" in version_locale(racine).lower()
+            or "renhdrum" in os.path.basename(os.path.abspath(racine)).lower())
+
+
 def verifier(racine):
     locale = version_locale(racine)
+    if est_renhdrum(racine):
+        dire(f"@ajour {locale.lstrip('vV')}")
+        return
     rel = derniere_release(delai=8)
     tag = rel["tag_name"]
     if numeros(tag) > numeros(locale) and asset_maj(rel):
@@ -202,6 +210,8 @@ def verifier(racine):
 
 def installer(racine):
     locale = version_locale(racine)
+    if est_renhdrum(racine):
+        raise Echec("RenHDrum package: auto-update from upstream GitHub is disabled")
     dire("@info GitHub")
     rel = derniere_release()
     tag = rel["tag_name"].lstrip("vV")
